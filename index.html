@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="FarmMargin helps small farms track expenses, production, sales, profitability, and economic indicators." />
+    <title>FarmMargin - Farm Cost and Profitability Planner</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <a class="brand" href="#dashboard" aria-label="FarmMargin dashboard"><span class="brand-mark" aria-hidden="true">FM</span><span>FarmMargin</span></a>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a class="nav-link active" href="#dashboard" data-view="dashboard">Dashboard</a>
+        <a class="nav-link" href="#records" data-view="records">Records</a>
+        <a class="nav-link" href="#insights" data-view="insights">API Insights</a>
+      </nav>
+      <button class="icon-button profile-button" id="profile-button" type="button" aria-label="Open farm profile"><span aria-hidden="true">F</span></button>
+    </header>
+
+    <main id="main-content">
+      <section class="view active" id="dashboard" aria-labelledby="dashboard-title">
+        <div class="page-heading">
+          <div><p class="eyebrow">Farm overview</p><h1 id="dashboard-title">Welcome to FarmMargin</h1><p class="muted" id="farm-context">Set up your farm profile to get started.</p></div>
+          <button class="button primary" type="button" data-go-records><span aria-hidden="true">+</span> Add record</button>
+        </div>
+        <div class="summary-grid" aria-label="Financial summary">
+          <article class="summary-card"><span class="summary-icon expense" aria-hidden="true">↗</span><div><p>Total expenses</p><strong id="total-expenses">₦0</strong></div></article>
+          <article class="summary-card"><span class="summary-icon revenue" aria-hidden="true">₦</span><div><p>Total revenue</p><strong id="total-revenue">₦0</strong></div></article>
+          <article class="summary-card"><span class="summary-icon profit" aria-hidden="true">%</span><div><p>Net profit</p><strong id="net-profit">₦0</strong></div></article>
+          <article class="summary-card"><span class="summary-icon output" aria-hidden="true">◎</span><div><p>Production</p><strong id="total-production">0 units</strong></div></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel expense-panel">
+            <div class="panel-heading"><div><p class="eyebrow">By category</p><h2>Expense breakdown</h2></div></div>
+            <div id="expense-breakdown" class="breakdown"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">Performance</p><h2>Profitability</h2></div></div>
+            <dl class="metric-list">
+              <div><dt>Revenue</dt><dd id="profit-revenue">₦0</dd></div><div><dt>Expenses</dt><dd id="profit-expenses">₦0</dd></div>
+              <div><dt>Profit margin</dt><dd id="profit-margin">0%</dd></div><div><dt>ROI</dt><dd id="profit-roi">0%</dd></div>
+              <div><dt>Cost per unit</dt><dd id="cost-per-unit">—</dd></div>
+            </dl>
+          </article>
+        </div>
+        <article class="panel recent-panel">
+          <div class="panel-heading"><div><p class="eyebrow">Latest entries</p><h2>Recent transactions</h2></div><button class="text-button" type="button" data-go-records>View all</button></div>
+          <div id="recent-transactions" class="transaction-list"></div>
+        </article>
+      </section>
+
+      <section class="view" id="records" aria-labelledby="records-title">
+        <div class="page-heading"><div><p class="eyebrow">Manage your data</p><h1 id="records-title">Farm records</h1></div><button class="button secondary" type="button" id="export-csv">Export CSV</button></div>
+        <div class="record-tabs" role="tablist" aria-label="Record types">
+          <button class="record-tab active" role="tab" aria-selected="true" data-record-tab="expenses">Expenses</button>
+          <button class="record-tab" role="tab" aria-selected="false" data-record-tab="production">Production</button>
+          <button class="record-tab" role="tab" aria-selected="false" data-record-tab="sales">Sales</button>
+        </div>
+        <div class="record-layout">
+          <article class="panel form-panel">
+            <h2 id="record-form-title">Add expense</h2>
+            <form id="record-form" novalidate>
+              <div id="expense-fields" class="form-fields">
+                <label>Description<input name="description" required maxlength="80" placeholder="Fertilizer purchase" /></label>
+                <label>Category<select name="category" required><option value="">Select category</option><option>Seeds</option><option>Fertilizer</option><option>Labor</option><option>Animal feed</option><option>Transport</option><option>Equipment</option><option>Other</option></select></label>
+                <label>Date<input name="date" type="date" required /></label>
+                <label>Amount<input name="amount" type="number" min="0.01" step="0.01" required placeholder="0.00" /></label>
+              </div>
+              <div id="production-fields" class="form-fields hidden">
+                <label>Product name<input name="product" maxlength="80" placeholder="Maize" /></label>
+                <label>Quantity<input name="quantity" type="number" min="0.01" step="0.01" placeholder="0" /></label>
+                <label>Unit<select name="unit"><option>kg</option><option>bags</option><option>litres</option><option>heads</option><option>crates</option><option>tonnes</option></select></label>
+                <label>Production period<input name="period" placeholder="May 2026" /></label>
+              </div>
+              <div id="sales-fields" class="form-fields hidden">
+                <label>Product name<input name="saleProduct" maxlength="80" placeholder="Maize" /></label>
+                <label>Quantity sold<input name="saleQuantity" type="number" min="0.01" step="0.01" placeholder="0" /></label>
+                <label>Unit selling price<input name="unitPrice" type="number" min="0.01" step="0.01" placeholder="0.00" /></label>
+                <label>Sale date<input name="saleDate" type="date" /></label>
+              </div>
+              <p class="form-error" id="form-error" role="alert"></p>
+              <button class="button primary full" type="submit" id="save-record">Save expense</button>
+            </form>
+          </article>
+          <article class="panel records-panel">
+            <div class="panel-heading"><h2 id="records-list-title">Recorded expenses</h2></div>
+            <div id="records-list" class="records-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="insights" aria-labelledby="insights-title">
+        <div class="page-heading"><div><p class="eyebrow">External reference data</p><h1 id="insights-title">Market & country insights</h1></div><button class="button secondary" type="button" id="refresh-api">Refresh data</button></div>
+        <div class="insights-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">Frankfurter API</p><h2>Exchange reference</h2></div></div>
+            <div class="converter"><label>Amount<input id="convert-amount" type="number" min="0" step="0.01" value="100" /></label><label>Currency<select id="convert-currency"><option>USD</option><option>EUR</option><option>GBP</option><option>GHS</option></select></label></div>
+            <button class="button primary full" type="button" id="convert-button">Convert to NGN</button>
+            <div class="api-result" id="exchange-result" aria-live="polite"><p>Loading exchange reference...</p></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">World Bank API</p><h2>Nigeria indicators</h2></div></div>
+            <div id="world-bank-result" class="indicator-list" aria-live="polite"><p>Loading indicators...</p></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a class="mobile-nav-link active" href="#dashboard" data-view="dashboard"><span aria-hidden="true">⌂</span>Dashboard</a>
+      <a class="mobile-nav-link" href="#records" data-view="records"><span aria-hidden="true">▤</span>Records</a>
+      <a class="mobile-nav-link" href="#insights" data-view="insights"><span aria-hidden="true">◎</span>Insights</a>
+    </nav>
+
+    <dialog id="profile-dialog" class="dialog">
+      <form id="profile-form" method="dialog">
+        <div class="dialog-heading"><div><p class="eyebrow">Application settings</p><h2>Farm profile</h2></div><button class="icon-button" id="close-profile" type="button" aria-label="Close">×</button></div>
+        <label>Farm name<input name="farmName" required maxlength="80" placeholder="My Farm" /></label>
+        <label>Location<input name="location" required maxlength="80" placeholder="Ibadan, Nigeria" /></label>
+        <label>Production type<input name="productionType" required maxlength="80" placeholder="Crop and livestock" /></label>
+        <label>Preferred currency<select name="currency"><option value="NGN">NGN</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="GHS">GHS</option></select></label>
+        <p class="form-error" id="profile-error" role="alert"></p>
+        <button class="button primary full" type="submit" value="save">Save profile</button>
+      </form>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
