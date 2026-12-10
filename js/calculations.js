@@ -22,6 +22,7 @@ export function getMetrics(expenses, production, sales) {
   const revenue = getSalesRevenue(sales);
   const profit = revenue - expensesTotal;
   const quantity = getProductionQuantity(production);
+  // Margin uses revenue as its base; ROI uses the invested expense total.
   return {
     expenses: expensesTotal,
     revenue,

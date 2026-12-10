@@ -22,6 +22,7 @@ export async function fetchWorldBankIndicators() {
         ? { label, value: null, year: null }
         : { label, value: record.value, year: record.date };
     } catch (error) {
+      // Keep one indicator's network failure from hiding other successful results.
       const message = error instanceof Error ? error.message : "Request failed";
       return { label, value: null, year: null, error: `Unable to retrieve data: ${message}` };
     }

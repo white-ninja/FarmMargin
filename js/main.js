@@ -129,7 +129,7 @@ function setRecordTab(tab) {
   document.querySelectorAll("[data-record-tab]").forEach((button) => {
     const active = button.dataset.recordTab === tab;
     button.classList.toggle("active", active);
-    button.setAttribute("aria-selected", String(active));
+    button.setAttribute("aria-pressed", String(active));
   });
   document.querySelector("#expense-fields").classList.toggle("hidden", tab !== "expenses");
   document.querySelector("#production-fields").classList.toggle("hidden", tab !== "production");
@@ -301,6 +301,7 @@ document.querySelector("#export-csv").addEventListener("click", () => {
   data.sales.forEach((item) => rows.push(["Sale", item.saleDate, item.saleProduct, "", item.quantity, "", item.quantity * item.unitPrice, getCurrency()]));
   const csv = rows.map((row) => row.map((cell) => {
     let value = String(cell);
+    // Prefix formula-like user values to prevent spreadsheet formula execution.
     if (/^[=+\-@\t\r]/.test(value)) value = `'${value}`;
     return `"${value.replaceAll('"', '""')}"`;
   }).join(",")).join("\n");
