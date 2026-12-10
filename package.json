@@ -1,0 +1,20 @@
+{
+  "name": "farmmargin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "npm run lint:js && npm run lint:html && npm run lint:css",
+    "lint:js": "eslint .",
+    "lint:html": "html-validate index.html",
+    "lint:css": "stylelint \"css/**/*.css\""
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "eslint": "^9.0.0",
+    "globals": "^15.0.0",
+    "html-validate": "^11.27.0",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0"
+  }
+}
